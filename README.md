@@ -6,7 +6,8 @@ This is a fork of [solworktech/md2pdf](https://github.com/solworktech/md2pdf). I
 
 ### Key differences from the original
 
-- **Built-in UTF-8 support** — Liberation Sans and Liberation Mono fonts are embedded; no need for external font files or unicode encoding flags
+- **Built-in UTF-8 support** — Liberation Sans and Liberation Mono fonts (patched with Nerd Font icons) are embedded; no need for external font files or unicode encoding flags
+- **Nerd Font icons** — the embedded Liberation fonts are patched with [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) icons, so they render everywhere text does
 - **Embedded syntax highlighting** — syntax definition files are bundled into the binary; no git submodule or `-s` flag needed
 - **Code block improvements** — code blocks use Liberation Mono with background highlighting
 - **Restructured internals** — renderer, theme, colors, fonts and highlight logic moved into `internal/` packages
@@ -320,5 +321,6 @@ and the data provided while the AST is presented.
 - Github-flavoured Markdown permits strikethrough using tildes. This is not supported by `fpdf` as a font style at present.
 - The markdown link title (which would show when converted to HTML as hover-over text) is not supported. The generated PDF will show the URL, but this is a function of the PDF viewer.
 - Definition lists are not supported
+- Nerd Font icons are limited to U+E000–U+F8FF (Font Awesome, Octicons, Codicons, Powerline, ...). Material Design icons (`nf-md-*`, U+F0001+) are not included because `fpdf` cannot read fonts' tables above the Basic Multilingual Plane. Custom theme fonts other than Liberation Sans/Mono have no icons.
 - Text styling (font, size, spacing, style, fill colour, text colour) can be customised via the theme system. Note that fill colour only works when using `CellFormat()`. This is the case for tables, code blocks, and backticked text.
 
