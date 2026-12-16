@@ -305,6 +305,16 @@ on the right:
 }
 ```
 
+## Patching fonts with Nerd Font icons
+
+The embedded fonts are patched with Nerd Font icons. To patch the original fonts (or any additional font) use `scripts/patch-fonts.sh` (requires Docker):
+
+```sh
+scripts/patch-fonts.sh -o internal/fonts /path/to/original/Liberation*.ttf
+```
+
+Fonts with `Mono` in their name get single-width icons; use `--mono` / `--propo` to force it. Run `scripts/patch-fonts.sh --help` for the remaining options. To use a new font, add it to `internal/fonts/`, embed it in `fonts.go` and register it in `NewPdfRenderer`.
+
 ## Tests
 
 The tests included in this repo (see the `testdata` folder) were taken from the BlackFriday package.
