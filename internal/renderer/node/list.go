@@ -83,7 +83,7 @@ func ProcessItem(ctx PdfContext, n ast.Node, entering bool) {
 		}
 		ctx.PushState(x)
 
-		normalEm := ctx.GetNormalEm()
+		itemIndent := 4 * ctx.GetIndentValue()
 		if ctx.PeekState().ListKind == Unordered {
 			bulletChar := "•"
 			currFontSize, _ := ctx.GetPdf().GetFontSize()
@@ -94,18 +94,18 @@ func ProcessItem(ctx PdfContext, n ast.Node, entering bool) {
 				ctx.GetPdf().SetFont("", "", 25)
 			}
 
-			ctx.GetPdf().CellFormat(4*normalEm, ctx.GetTheme().Normal.Size+ctx.GetTheme().Normal.Spacing,
+			ctx.GetPdf().CellFormat(itemIndent, ctx.GetTheme().Normal.Size+ctx.GetTheme().Normal.Spacing,
 				bulletChar,
 				"", 0, "RB", false, 0, "")
 			ctx.GetPdf().SetFont("", "", currFontSize)
 		} else if ctx.PeekState().ListKind == Ordered {
-			ctx.GetPdf().CellFormat(4*normalEm, ctx.GetTheme().Normal.Size+ctx.GetTheme().Normal.Spacing,
+			ctx.GetPdf().CellFormat(itemIndent, ctx.GetTheme().Normal.Size+ctx.GetTheme().Normal.Spacing,
 				fmt.Sprintf("%v.", ctx.PeekState().ItemNumber),
 				"", 0, "RB", false, 0, "")
 		}
 
-		ctx.SetLeftMargin(ctx.PeekState().LeftMargin + (4 * normalEm))
-		ctx.GetPdf().SetX(ctx.PeekState().LeftMargin + (4 * normalEm))
+		ctx.SetLeftMargin(ctx.PeekState().LeftMargin + itemIndent)
+		ctx.GetPdf().SetX(ctx.PeekState().LeftMargin + itemIndent)
 	} else {
 		ctx.Tracer(
 			fmt.Sprintf(

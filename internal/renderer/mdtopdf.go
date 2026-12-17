@@ -48,9 +48,6 @@ const (
 	MetadataKeyAuthor = "author"
 )
 
-// identCharLen is the number of characters to per identation level.
-const identCharLen float64 = 2
-
 // PdfRenderer is the struct to manage conversion of a markdown object
 // to PDF format.
 type PdfRenderer struct {
@@ -197,7 +194,7 @@ func NewPdfRenderer(params PdfRendererParams) *PdfRenderer {
 	r.SetStyler(r.Theme.Normal)
 	r.mleft, r.mtop, r.mright, r.mbottom = r.Pdf.GetMargins()
 	r.NormalEm = r.Pdf.GetStringWidth("m")
-	r.IndentValue = identCharLen * r.NormalEm
+	r.IndentValue = r.Theme.IndentValue * r.NormalEm
 
 	r.cs = states{stack: make([]*node.ContainerState, 0)}
 	initcurrent := &node.ContainerState{
@@ -284,8 +281,8 @@ func (r *PdfRenderer) SetLeftMargin(margin float64) {
 // GetTheme returns the current theme being used by the renderer.
 func (r *PdfRenderer) GetTheme() *theme.Theme { return r.Theme }
 
-// GetIndentValue returns the current indent value used for lists and
-// blockquotes.
+// GetIndentValue returns the indent value (theme IndentValue scaled by the
+// width of "m") used for lists and blockquotes.
 func (r *PdfRenderer) GetIndentValue() float64 { return r.IndentValue }
 
 // GetNormalEm returns the width of the character "m" in the current font.

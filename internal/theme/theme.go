@@ -31,8 +31,7 @@ type Theme struct {
 	Backtick Styler `json:"backtick"`
 
 	// blockquote text
-	Blockquote  Styler  `json:"blockquote"`
-	IndentValue float64 `json:"indentValue"`
+	Blockquote Styler `json:"blockquote"`
 
 	// Headings
 	Heading Heading `json:"heading"`
@@ -45,6 +44,7 @@ type Theme struct {
 
 	// other
 	HorizontalRule HorizontalRule `json:"horizontalRule"`
+	IndentValue    float64        `json:"indentValue"`
 }
 
 // Table captures the styling for tables, including header and body.
