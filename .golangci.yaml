@@ -15,6 +15,7 @@ linters:
     - nlreturn
     - testpackage
     - gomodguard
+    - exhaustruct # deprecated, replaced by exhaustruct_v5
     # check those later
     - wrapcheck
     - forbidigo
@@ -25,11 +26,11 @@ linters:
     wsl_v5:
       disable:
         - decl
-    exhaustruct:
-      exclude:
+    exhaustruct_v5:
+      ignore-patterns:
         - '.+/node\.ContainerState$'
-        - '.+/urfave/cli/v3\.Command$'
-        - '.+/urfave/cli/v3\.FlagBase$'
+        - '.+/urfave/cli/v3\.(Command|\w+Flag|FlagBase)$'
+        - '.+/http\.Client$'
   exclusions:
     rules:
       # Test tables favour explicit literals over shared constants for clarity.
